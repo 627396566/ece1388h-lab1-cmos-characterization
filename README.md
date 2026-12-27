@@ -4,9 +4,13 @@
 
 ECE1388H · Lab 1
 
-How do you estimate an inverter’s effective resistance from two delay measurements? This example uses a change in fanout to separate the delay of one extra load from the delay shared by both measurements. It also compares low and high noise margins.
+The same two transistors determine how fast an inverter switches and how much noise it can tolerate. This lab examines both effects with a matched-load test, a fanout comparison and a DC transfer curve.
 
-**All numerical inputs are synthetic.** The examples illustrate the calculations without using a process model or experimental data.
+![A complementary MOS inverter and two identical drivers that compare an inverter input with an adjustable capacitor](docs/inverter-test.svg)
+
+A low input turns on the PMOS and charges the output toward VDD. A high input turns on the NMOS and discharges the output toward VSS. The two paths can have different effective resistances.
+
+**The circuit shows the test method. All numerical examples use synthetic data.**
 
 ## Run the example
 
@@ -16,7 +20,15 @@ Use Python 3.8 or later. The script uses only the standard library.
 python3 calculate.py
 ```
 
+## From device current to inverter behavior
+
+Two DC sweeps answer different questions. Sweep the drain voltage at several fixed gate voltages to compare drive current. Sweep the gate voltage at a fixed drain voltage to examine turn-on and leakage. A logarithmic current scale makes the low-current region easier to read.
+
+In the inverter, the two gates share the same input. A DC sweep of that input gives the voltage transfer curve used for the noise margins below.
+
 ## Estimate capacitance and resistance
+
+In the [test circuit](docs/inverter-test.svg), node C drives two identical inverters. Node D drives another inverter. Node G drives a test capacitor. Use the same voltage threshold to time both branches, from C to D and from C to G.
 
 The [delay table](examples/delay.csv) describes two experiments.
 
@@ -27,6 +39,8 @@ The [delay table](examples/delay.csv) describes two experiments.
 | --- | ---: | ---: | ---: | ---: |
 | Rising | 18 ps | 22 ps | 4 ps | 2.0 kΩ, pull-up |
 | Falling | 14 ps | 17 ps | 3 ps | 1.5 kΩ, pull-down |
+
+The first row gives the pull-up resistance. The rising delay increases by 4 ps for one additional 2 fF load. Dividing 4 ps by 2 fF gives 2 kΩ. This estimate applies to the two load points in the example.
 
 ## Compare noise margins
 
